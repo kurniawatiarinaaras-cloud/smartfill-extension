@@ -32,15 +32,14 @@ Write-Host "   SmartFill V2.5 - Extension Installer   " -ForegroundColor Cyan
 Write-Host "==========================================" -ForegroundColor Cyan
 Write-Host ""
 
-$ScriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
-$LocalManifest = Join-Path $ScriptDir "manifest.json"
+$HasLocalFolder = [bool]$PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot "manifest.json"))
 
 New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
 
-if (Test-Path $LocalManifest) {
+if ($HasLocalFolder) {
   Write-Host "[1/3] Menyalin file SmartFill dari folder lokal..." -ForegroundColor Yellow
   foreach ($f in $RequiredFiles) {
-    $src = Join-Path $ScriptDir $f
+    $src = Join-Path $PSScriptRoot $f
     if (-not (Test-Path $src)) {
       throw "File wajib tidak ditemukan: $src"
     }
@@ -53,24 +52,17 @@ if (Test-Path $LocalManifest) {
   New-Item -ItemType Directory -Path $TempDir -Force | Out-Null
 
   try {
-    $ApiUrl = "https://api.github.com/repos/$RepoOwner/$RepoName/zipball/$Branch"
-    $Headers = @{
-      "User-Agent" = "SmartFill-Installer"
-      "Accept"     = "application/vnd.github+json"
-    }
     if ($Token) {
-      $Headers["Authorization"] = "Bearer $Token"
-    }
-
-    try {
+      $ApiUrl = "https://api.github.com/repos/$RepoOwner/$RepoName/zipball/$Branch"
+      $Headers = @{
+        "User-Agent"    = "SmartFill-Installer"
+        "Accept"        = "application/vnd.github+json"
+        "Authorization" = "Bearer $Token"
+      }
       Invoke-WebRequest -Uri $ApiUrl -Headers $Headers -OutFile $ZipPath -UseBasicParsing
-    } catch {
-      Write-Host ""
-      Write-Host "Gagal mengunduh tanpa token (kemungkinan repository masih Private)." -ForegroundColor Red
-      $PromptToken = Read-Host "Masukkan GitHub Personal Access Token (Read-only Contents) atau tekan Enter untuk batal"
-      if (-not $PromptToken) { throw }
-      $Headers["Authorization"] = "Bearer $($PromptToken.Trim())"
-      Invoke-WebRequest -Uri $ApiUrl -Headers $Headers -OutFile $ZipPath -UseBasicParsing
+    } else {
+      $ArchiveUrl = "https://github.com/$RepoOwner/$RepoName/archive/refs/heads/$Branch.zip"
+      Invoke-WebRequest -Uri $ArchiveUrl -Headers @{ "User-Agent" = "SmartFill-Installer" } -OutFile $ZipPath -UseBasicParsing
     }
 
     Expand-Archive -Path $ZipPath -DestinationPath $TempDir -Force
