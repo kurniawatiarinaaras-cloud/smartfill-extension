@@ -1,0 +1,16 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Extension packages, keys & logs
+*.crx
+*.pem
+*.zip
+*.log
+
+# Unused local files / secrets from other projects
+firebase-config.js
+lib/

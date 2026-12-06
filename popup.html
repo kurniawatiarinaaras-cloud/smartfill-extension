@@ -1,0 +1,2572 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    :root {
+      --bg-canvas: #f1f4f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-recessed: #e9eef5;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+
+      --orange-600: #ea580c;
+      --orange-700: #c2410c;
+      --orange-50: #fff7ed;
+      --orange-100: #ffedd5;
+
+      --green-600: #16a34a;
+      --green-700: #15803d;
+      --green-50: #f0fdf4;
+      --green-100: #dcfce7;
+
+      --sky-600: #0284c7;
+      --sky-700: #0369a1;
+      --sky-50: #f0f9ff;
+      --sky-100: #e0f2fe;
+
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 3px 10px -2px rgba(15, 23, 42, 0.03);
+      --shadow-pill: 0 1px 2px rgba(15, 23, 42, 0.1);
+      --shadow-float: 0 10px 24px -5px rgba(15, 23, 42, 0.18), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+
+      --radius-card: 9px;
+      --radius-input: 6.5px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 348px;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 11.5px;
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== HEADER KOMPAK ===== */
+    .header {
+      position: relative;
+      background: linear-gradient(135deg, #0b1629 0%, #102a52 55%, #174180 100%);
+      color: #ffffff;
+      padding: 8px 11px 8px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 92% -10%, rgba(56, 189, 248, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 8% 120%, rgba(59, 130, 246, 0.16) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .header-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6.5px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25) 0%, rgba(59, 130, 246, 0.2) 100%);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      box-shadow: 0 2px 8px rgba(56, 189, 248, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7dd3fc;
+      flex-shrink: 0;
+    }
+
+    .header-title-wrap h3 {
+      font-family: 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.35px;
+      line-height: 1.1;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      text-shadow: 0 1px 10px rgba(15, 23, 42, 0.45);
+    }
+
+    .header-title-wrap h3 .brand-accent {
+      background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 50%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.25px;
+    }
+
+    .header-title-wrap h3 .brand-ver {
+      margin-left: 5px;
+      padding: 1.5px 5.5px;
+      border-radius: 5px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.35px;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      line-height: 1.2;
+      text-shadow: none;
+    }
+
+    button.header-version {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.5px;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      line-height: 1.12;
+      white-space: nowrap;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.16s, border-color 0.16s, transform 0.1s;
+    }
+
+    button.header-version:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(125, 211, 252, 0.28);
+    }
+
+    button.header-version:active {
+      transform: scale(0.97);
+    }
+
+    button.header-version:focus-visible {
+      outline: none;
+      border-color: rgba(125, 211, 252, 0.55);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    button.header-version .crafted-top {
+      font-size: 6.5px;
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: 0.55px;
+      text-transform: uppercase;
+      color: rgba(186, 230, 253, 0.72);
+    }
+
+    button.header-version .crafted-author {
+      font-family: 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.35px;
+      color: rgba(241, 245, 249, 0.92);
+    }
+
+    @keyframes authorNudgeBlink {
+      0% {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+        opacity: 1;
+      }
+      35% {
+        background: rgba(56, 189, 248, 0.22);
+        border-color: rgba(125, 211, 252, 0.52);
+        box-shadow: 0 0 10px rgba(56, 189, 248, 0.28);
+        opacity: 1;
+      }
+      55% {
+        opacity: 0.55;
+      }
+      75% {
+        background: rgba(56, 189, 248, 0.14);
+        border-color: rgba(125, 211, 252, 0.32);
+        opacity: 1;
+      }
+      100% {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+        opacity: 1;
+      }
+    }
+
+    button.header-version.is-nudging {
+      animation: authorNudgeBlink 1.15s ease-in-out 1;
+    }
+
+    .header-quote {
+      position: relative;
+      z-index: 1;
+      margin-top: 5px;
+      padding: 3.5px 7px;
+      border-radius: 5.5px;
+      background: rgba(7, 15, 30, 0.34);
+      border-left: 2px solid rgba(125, 211, 252, 0.78);
+      font-size: 9px;
+      line-height: 1.32;
+      color: rgba(226, 232, 240, 0.88);
+      font-style: italic;
+    }
+
+    /* ===== TOOLBAR WILAYAH ===== */
+    .region-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .region-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .region-label svg {
+      color: var(--blue-600);
+      flex-shrink: 0;
+    }
+
+    .region-select {
+      flex: 1;
+      min-width: 0;
+      height: 25px;
+      padding: 0 22px 0 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text-primary);
+      background-color: var(--surface-subtle);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 7px center;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+    }
+
+    .region-select:hover {
+      border-color: rgba(15, 23, 42, 0.28);
+      background-color: var(--surface);
+    }
+
+    .region-select:focus {
+      border-color: var(--blue-600);
+      background-color: var(--surface);
+      box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.12);
+    }
+
+    .region-select:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .region-count {
+      font-size: 9.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--blue-700);
+      background: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ===== SEGMENTED MAIN TABS ===== */
+    .tab-nav-wrap {
+      padding: 6px 9px 0;
+    }
+
+    .tab-nav {
+      display: flex;
+      gap: 3px;
+      background: var(--surface-recessed);
+      border: 1px solid var(--border);
+      padding: 2.5px;
+      border-radius: 8px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      height: 25px;
+      padding: 0 6px;
+      border: none;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .tab-btn.active {
+      color: var(--blue-700);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-pill);
+      font-weight: 700;
+    }
+
+    .tab-btn.active-orange {
+      color: var(--orange-700);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-pill);
+      font-weight: 700;
+    }
+
+    .tab-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tab-dot.blue {
+      background: var(--blue-600);
+    }
+
+    .tab-dot.orange {
+      background: var(--orange-600);
+    }
+
+    .tab-dot.green {
+      background: var(--green-600);
+    }
+
+    .tab-dot.sky {
+      background: var(--sky-600);
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 6px 9px 5px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ===== SUB-TAB INSIDE NON-PNBP ===== */
+    .subtab-nav {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 6px;
+      background: var(--surface);
+      padding: 2.5px;
+      border: 1px solid var(--border);
+      border-radius: 7.5px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .subtab-btn {
+      flex: 1;
+      height: 24px;
+      padding: 0 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 5.5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .subtab-btn:hover {
+      color: var(--text-primary);
+      background: var(--surface-subtle);
+    }
+
+    .subtab-btn.active-orange {
+      background: var(--orange-50);
+      color: var(--orange-700);
+      border-color: #fed7aa;
+      font-weight: 700;
+    }
+
+    .subtab-btn.active-green {
+      background: var(--green-50);
+      color: var(--green-700);
+      border-color: #bbf7d0;
+      font-weight: 700;
+    }
+
+    .subtab-panel {
+      display: none;
+    }
+
+    .subtab-panel.active {
+      display: block;
+    }
+
+    /* ===== BUAT BERKAS (COLLAPSIBLE TOP BAR DI NON-PNBP) ===== */
+    .berkas-wrap {
+      margin-bottom: 6px;
+    }
+
+    .berkas-toggle-bar {
+      width: 100%;
+      height: 29px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .berkas-toggle-bar:hover {
+      background: var(--sky-50);
+      border-color: #bae6fd;
+    }
+
+    .berkas-toggle-bar.open {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      background: var(--sky-50);
+      border-color: #bae6fd;
+      box-shadow: none;
+    }
+
+    .berkas-toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--sky-700);
+    }
+
+    .berkas-toggle-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .berkas-chevron {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      transition: transform 0.2s ease, color 0.15s ease;
+      line-height: 1;
+    }
+
+    .berkas-toggle-bar.open .berkas-chevron {
+      transform: rotate(180deg);
+      color: var(--sky-700);
+    }
+
+    .berkas-drawer {
+      display: none;
+      padding: 7px;
+      background: var(--surface-subtle);
+      border: 1px solid #bae6fd;
+      border-top: none;
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .berkas-drawer.open {
+      display: block;
+    }
+
+    .berkas-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .berkas-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 6.5px;
+      border-radius: 999px;
+      background: var(--surface-recessed);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .berkas-badge.badge-running {
+      background: var(--sky-100);
+      color: var(--sky-700);
+      border-color: #bae6fd;
+    }
+
+    .berkas-badge.badge-completed {
+      background: var(--green-100);
+      color: var(--green-700);
+      border-color: #bbf7d0;
+    }
+
+    .berkas-badge.badge-error {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .berkas-badge.badge-stopped {
+      background: var(--orange-100);
+      color: var(--orange-700);
+      border-color: #fed7aa;
+    }
+
+    .berkas-input-group {
+      display: flex;
+      gap: 4px;
+      align-items: stretch;
+    }
+
+    .berkas-input-group input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      height: 26px;
+    }
+
+    .btn-mini {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-primary);
+      border-radius: var(--radius-input);
+      padding: 0 8px;
+      font-size: 10px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .btn-mini:hover {
+      background: var(--sky-50);
+      border-color: #7dd3fc;
+      color: var(--sky-700);
+    }
+
+    .btn-mini-link {
+      border: 1px solid #bae6fd;
+      background: var(--sky-50);
+      color: var(--sky-700);
+      border-radius: 5px;
+      padding: 1.5px 6.5px;
+      font-size: 9.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-mini-link:hover {
+      background: var(--sky-100);
+    }
+
+    .berkas-jenis-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .berkas-jenis-row .field-label {
+      margin-bottom: 0;
+      white-space: nowrap;
+    }
+
+    .segment-group {
+      flex: 1;
+      display: flex;
+      gap: 2px;
+      background: var(--surface-recessed);
+      border: 1px solid var(--border);
+      padding: 2px;
+      border-radius: 6.5px;
+    }
+
+    .segment-option {
+      flex: 1;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .segment-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .segment-option span {
+      display: block;
+      text-align: center;
+      padding: 3.5px 5px;
+      border-radius: 4.5px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .segment-option input:checked + span {
+      background: var(--sky-600);
+      color: #ffffff;
+      box-shadow: var(--shadow-pill);
+      font-weight: 700;
+    }
+
+    .berkas-actions {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .berkas-actions .action-btn {
+      flex: 1;
+      height: 28px;
+      padding: 0 10px;
+      font-size: 11px;
+    }
+
+    .berkas-history-card {
+      margin-top: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4.5px 8px;
+    }
+
+    .berkas-history-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      list-style: none;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      user-select: none;
+    }
+
+    .berkas-history-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .berkas-history-body {
+      margin-top: 5px;
+    }
+
+    .berkas-history-list {
+      max-height: 95px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .berkas-history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 7px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 5.5px;
+    }
+
+    .berkas-history-num {
+      font-size: 10.5px;
+      font-weight: 700;
+      font-family: 'Cascadia Mono', 'Consolas', monospace;
+      color: var(--text-primary);
+    }
+
+    .berkas-history-meta {
+      font-size: 9px;
+      color: var(--text-secondary);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ===== UNIFIED FORM CARD ===== */
+    .form-card {
+      background: var(--surface);
+      margin-bottom: 6px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 7px 0;
+    }
+
+    .section {
+      background: var(--surface);
+      margin-bottom: 6px;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      margin-bottom: 4px;
+    }
+
+    .field-label span.label-text {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .field-label span.required {
+      color: #ef4444;
+      font-size: 10.5px;
+      line-height: 1;
+    }
+
+    .field-label span.optional-badge {
+      display: none;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--sky-700);
+      background: var(--sky-100);
+      padding: 1px 5px;
+      border-radius: 4px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 5.5px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-input);
+      font-size: 11.5px;
+      font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+      color: var(--text-primary);
+      background: var(--surface-subtle);
+      transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+      outline: none;
+    }
+
+    input[type="text"] {
+      height: 28px;
+    }
+
+    input[type="text"]::placeholder,
+    textarea::placeholder {
+      font-family: 'Segoe UI', -apple-system, sans-serif;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    input[type="text"]:hover,
+    textarea:hover {
+      border-color: rgba(15, 23, 42, 0.28);
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.12);
+      background: var(--surface);
+    }
+
+    #panel-nonpnbp input[type="text"]:focus,
+    #panel-nonpnbp textarea:focus {
+      border-color: var(--orange-600);
+      box-shadow: 0 0 0 2.5px rgba(234, 88, 12, 0.12);
+    }
+
+    #panel-k4 input[type="text"]:focus,
+    #panel-k4 textarea:focus {
+      border-color: var(--green-600);
+      box-shadow: 0 0 0 2.5px rgba(22, 163, 74, 0.12);
+    }
+
+    #panel-berkas input[type="text"]:focus {
+      border-color: var(--sky-600);
+      box-shadow: 0 0 0 2.5px rgba(2, 132, 199, 0.12);
+    }
+
+    input[type="text"].error,
+    textarea.error,
+    #panel-pnbp input[type="text"].error:focus,
+    #panel-nonpnbp input[type="text"].error:focus,
+    #panel-k4 input[type="text"].error:focus,
+    #panel-pnbp textarea.error:focus,
+    #panel-nonpnbp textarea.error:focus,
+    #panel-k4 textarea.error:focus {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 2.5px rgba(239, 68, 68, 0.14);
+      background: #fff5f5;
+      color: #dc2626;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 44px;
+      line-height: 1.4;
+    }
+
+    .field-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3.5px;
+    }
+
+    .help-text {
+      font-size: 9.5px;
+      color: #64748b;
+      line-height: 1.25;
+    }
+
+    .nib-counter {
+      font-size: 9.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .nib-counter span {
+      color: var(--blue-700);
+      font-weight: 700;
+    }
+
+    #panel-nonpnbp .nib-counter span {
+      color: var(--orange-700);
+    }
+
+    #panel-k4 .nib-counter span {
+      color: var(--green-700);
+    }
+
+    .nib-header-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .count-pill {
+      font-size: 9.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      background: var(--surface-recessed);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .count-pill span {
+      color: var(--blue-700);
+      font-weight: 700;
+    }
+
+    #panel-nonpnbp .count-pill span {
+      color: var(--orange-700);
+    }
+
+    #panel-k4 .count-pill span {
+      color: var(--green-700);
+    }
+
+    .k4-preview-chip {
+      margin-top: 4px;
+      padding: 3.5px 7px;
+      border-radius: 5.5px;
+      background: var(--green-50);
+      border: 1px solid #bbf7d0;
+      color: var(--green-700);
+      font-size: 9.5px;
+      font-weight: 600;
+      font-family: 'Cascadia Mono', 'Consolas', monospace;
+      display: none;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .nonpnbp-preview-chip {
+      margin-top: 4px;
+      padding: 3.5px 7px;
+      border-radius: 5.5px;
+      background: var(--orange-50);
+      border: 1px solid #fed7aa;
+      color: var(--orange-700);
+      font-size: 9.5px;
+      font-weight: 600;
+      font-family: 'Cascadia Mono', 'Consolas', monospace;
+      display: none;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .nonpnbp-preview-chip.is-el {
+      background: var(--sky-50);
+      border-color: #bae6fd;
+      color: var(--sky-700);
+    }
+
+    .nonpnbp-preview-chip.is-warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #b45309;
+    }
+
+    .nonpnbp-preview-chip.is-error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #dc2626;
+    }
+
+    /* ===== TEXTAREA HIGHLIGHT BACKDROP (DUPLIKAT / VALIDASI PER TOKEN) ===== */
+    .nib-editor {
+      position: relative;
+      width: 100%;
+    }
+
+    .nib-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-input);
+      background: var(--surface-subtle);
+      transition: background-color 0.15s;
+    }
+
+    .nib-editor.is-focused .nib-backdrop {
+      background: var(--surface);
+    }
+
+    .nib-editor textarea {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      background: transparent !important;
+      caret-color: var(--text-primary);
+    }
+
+    .nib-editor.has-value textarea {
+      color: transparent !important;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nib-editor.has-value textarea::placeholder {
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nib-editor textarea::selection {
+      background: rgba(37, 99, 235, 0.22);
+    }
+
+    .nib-highlights {
+      padding: 5.5px 8px;
+      font-size: 11.5px;
+      font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+      line-height: 1.4;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      letter-spacing: normal;
+    }
+
+    .nib-tok-bad {
+      color: #dc2626;
+      background: #fee2e2;
+      border-radius: 2px;
+    }
+
+    /* ===== PRIMARY ACTION BUTTONS ===== */
+    button.action-btn {
+      width: 100%;
+      height: 29px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.16s, filter 0.16s, background-color 0.15s;
+      letter-spacing: 0.15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5.5px;
+      line-height: 1;
+    }
+
+    button.action-btn svg {
+      flex-shrink: 0;
+    }
+
+    button.action-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 3px rgba(29, 78, 216, 0.26);
+    }
+
+    .btn-blue:hover:not(:disabled) {
+      filter: brightness(1.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 3px 8px rgba(29, 78, 216, 0.34);
+    }
+
+    .btn-blue:disabled {
+      background: #93c5fd;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-orange {
+      background: linear-gradient(180deg, #f97316 0%, #c2410c 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 3px rgba(234, 88, 12, 0.26);
+    }
+
+    .btn-orange:hover:not(:disabled) {
+      filter: brightness(1.05);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 3px 8px rgba(234, 88, 12, 0.34);
+    }
+
+    .btn-orange:disabled {
+      background: #fdba74;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 3px rgba(22, 163, 74, 0.26);
+    }
+
+    .btn-green:hover:not(:disabled) {
+      filter: brightness(1.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 3px 8px rgba(22, 163, 74, 0.34);
+    }
+
+    .btn-green:disabled {
+      background: #86efac;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-sky {
+      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 3px rgba(2, 132, 199, 0.25);
+    }
+
+    .btn-sky:hover:not(:disabled) {
+      filter: brightness(1.05);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 3px 8px rgba(2, 132, 199, 0.33);
+    }
+
+    .btn-sky:disabled {
+      background: #7dd3fc;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    button.action-btn.btn-stop-berkas {
+      width: auto;
+      flex: 0 0 auto;
+      height: 28px;
+      padding: 0 10px;
+      font-size: 10.5px;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      box-shadow: none;
+    }
+
+    button.action-btn.btn-stop-berkas:hover:not(:disabled) {
+      background: #fee2e2;
+    }
+
+    button.action-btn.btn-stop-berkas:disabled {
+      background: var(--surface-recessed);
+      color: var(--text-muted);
+      border-color: var(--border);
+      cursor: not-allowed;
+    }
+
+    /* ===== SPINNER ===== */
+    .spinner {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ===== STATUS MESSAGE ===== */
+    .status-area {
+      margin-top: 5px;
+      min-height: 0;
+    }
+
+    .status-msg {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 6.5px;
+      display: none;
+      line-height: 1.35;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    .status-msg.success {
+      display: flex;
+      background-color: var(--green-50);
+      color: var(--green-700);
+      border: 1px solid #bbf7d0;
+    }
+
+    .status-msg.error {
+      display: flex;
+      background-color: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .status-msg.info {
+      display: flex;
+      background-color: var(--blue-50);
+      color: var(--blue-700);
+      border: 1px solid #bfdbfe;
+    }
+
+    /* ===== LOG SECTION ===== */
+    .log-section {
+      margin-top: 6px;
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 6px 8px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .log-section.visible {
+      display: block;
+    }
+
+    .log-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .log-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+    }
+
+    .log-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .log-summary {
+      font-size: 9.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 1px 5.5px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .badge-ok {
+      background: var(--green-100);
+      color: var(--green-700);
+    }
+
+    .badge-err {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .badge-skip {
+      background: var(--orange-100);
+      color: var(--orange-700);
+    }
+
+    .log-list {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6.5px;
+      max-height: 115px;
+      overflow-y: auto;
+      font-size: 10px;
+      font-family: 'Cascadia Mono', 'Consolas', monospace;
+    }
+
+    .log-list::-webkit-scrollbar,
+    .desa-dropdown::-webkit-scrollbar,
+    .berkas-history-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .log-list::-webkit-scrollbar-track,
+    .desa-dropdown::-webkit-scrollbar-track,
+    .berkas-history-list::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .log-list::-webkit-scrollbar-thumb,
+    .desa-dropdown::-webkit-scrollbar-thumb,
+    .berkas-history-list::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    .log-item {
+      display: grid;
+      grid-template-columns: 15px 18px 1fr auto;
+      align-items: center;
+      padding: 3.5px 6px;
+      border-bottom: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .log-item:last-child {
+      border-bottom: none;
+    }
+
+    .log-icon {
+      text-align: center;
+      font-size: 10px;
+    }
+
+    .log-num {
+      color: var(--text-muted);
+      font-size: 9px;
+      text-align: right;
+    }
+
+    .log-nib {
+      font-weight: 600;
+      color: #334155;
+      word-break: break-all;
+    }
+
+    .log-msg {
+      font-size: 9px;
+      text-align: right;
+      color: var(--text-muted);
+      max-width: 100px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .log-item.log-ok {
+      background: var(--green-50);
+    }
+
+    .log-item.log-ok .log-nib,
+    .log-item.log-ok .log-msg {
+      color: var(--green-700);
+    }
+
+    .log-item.log-error {
+      background: #fef2f2;
+    }
+
+    .log-item.log-error .log-nib,
+    .log-item.log-error .log-msg {
+      color: #b91c1c;
+    }
+
+    .log-item.log-skip {
+      background: var(--orange-50);
+    }
+
+    .log-item.log-skip .log-nib,
+    .log-item.log-skip .log-msg {
+      color: var(--orange-700);
+    }
+
+    .log-item.log-processing {
+      background: var(--blue-50);
+    }
+
+    .log-item.log-processing .log-nib {
+      color: var(--blue-600);
+    }
+
+    .btn-clear-log,
+    .btn-clear-nib {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 9px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 1.5px 6.5px;
+      transition: all 0.15s;
+    }
+
+    .btn-clear-log:hover,
+    .btn-clear-nib:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+
+    .btn-dedupe-nib {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 5px;
+      font-size: 8.5px;
+      font-weight: 700;
+      font-family: inherit;
+      color: #dc2626;
+      cursor: pointer;
+      padding: 1.5px 5.5px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .btn-dedupe-nib:hover {
+      background: #fee2e2;
+      border-color: #f87171;
+      color: #991b1b;
+    }
+
+    .nib-pad-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 3px 6px;
+      border-radius: 5.5px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      font-size: 9.5px;
+      color: #92400e;
+    }
+
+    .btn-pad-nib {
+      background: #ffffff;
+      border: 1px solid #f59e0b;
+      border-radius: 4.5px;
+      font-size: 8.5px;
+      font-weight: 700;
+      font-family: inherit;
+      color: #b45309;
+      cursor: pointer;
+      padding: 1.5px 6px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .btn-pad-nib:hover {
+      background: #fef3c7;
+      color: #78350f;
+    }
+
+    .nib-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .nib-header-row .field-label {
+      margin-bottom: 0;
+    }
+
+    /* ===== SWITCH MODE KODE WILAYAH ===== */
+    .kode-mode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4.5px;
+    }
+
+    .switch-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-wrap .switch-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .toggle {
+      position: relative;
+      width: 28px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .toggle input {
+      display: none;
+    }
+
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      left: 3px;
+      top: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+    }
+
+    .toggle input:checked+.toggle-track {
+      background: var(--blue-600);
+    }
+
+    #panel-nonpnbp .toggle input:checked+.toggle-track {
+      background: var(--orange-600);
+    }
+
+    #panel-k4 .toggle input:checked+.toggle-track {
+      background: var(--green-600);
+    }
+
+    .toggle input:checked+.toggle-track::after {
+      transform: translateX(12px);
+    }
+
+    .mode-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+
+    .mode-badge.auto {
+      background: var(--blue-100);
+      color: var(--blue-700);
+    }
+
+    #panel-nonpnbp .mode-badge.auto {
+      background: var(--orange-100);
+      color: var(--orange-700);
+    }
+
+    #panel-k4 .mode-badge.auto {
+      background: var(--green-100);
+      color: var(--green-700);
+    }
+
+    .mode-badge.manual {
+      background: var(--surface-recessed);
+      color: var(--text-secondary);
+    }
+
+    /* ===== AUTOCOMPLETE DESA ===== */
+    .desa-wrap {
+      position: relative;
+    }
+
+    .desa-wrap input {
+      padding-right: 26px;
+      font-family: 'Segoe UI', -apple-system, sans-serif;
+      font-weight: 500;
+      text-overflow: ellipsis;
+    }
+
+    .desa-clear {
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 11px;
+      padding: 2px 4px;
+      line-height: 1;
+      display: none;
+      border-radius: 4px;
+    }
+
+    .desa-clear:hover {
+      color: #ef4444;
+      background: #fee2e2;
+    }
+
+    .desa-dropdown {
+      position: absolute;
+      top: calc(100% + 3px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      box-shadow: var(--shadow-float);
+      max-height: 145px;
+      overflow-y: auto;
+      z-index: 999;
+      display: none;
+    }
+
+    .desa-dropdown.open {
+      display: block;
+    }
+
+    .desa-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5.5px 8px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      gap: 7px;
+      transition: background 0.1s;
+    }
+
+    .desa-option:last-child {
+      border-bottom: none;
+    }
+
+    .desa-option:hover,
+    .desa-option.selected {
+      background: var(--blue-50);
+    }
+
+    .desa-option .opt-name {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      flex: 1;
+      line-height: 1.25;
+    }
+
+    .desa-option .opt-name mark {
+      background: #bfdbfe;
+      color: var(--blue-700);
+      border-radius: 2px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+
+    .desa-option .opt-kode {
+      font-size: 9.5px;
+      font-family: 'Cascadia Mono', 'Consolas', monospace;
+      color: var(--text-secondary);
+      background: var(--surface-recessed);
+      padding: 1px 5px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .desa-empty {
+      padding: 9px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ===== FOOTER DATABASE DESA ===== */
+    .db-footer {
+      margin: 2px 9px 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4.5px 9px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .db-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .db-info {
+      display: flex;
+      align-items: center;
+      gap: 5.5px;
+      font-size: 10px;
+      color: var(--text-secondary);
+      min-width: 0;
+    }
+
+    .db-info span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .db-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--text-muted);
+    }
+
+    .db-dot.online {
+      background: var(--green-600);
+      box-shadow: 0 0 0 2px var(--green-100);
+    }
+
+    .db-dot.cache {
+      background: var(--blue-600);
+      box-shadow: 0 0 0 2px var(--blue-100);
+    }
+
+    .db-dot.error {
+      background: #ef4444;
+      box-shadow: 0 0 0 2px #fee2e2;
+    }
+
+    .db-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .db-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+      border-radius: 5.5px;
+      height: 22px;
+      padding: 0 7px;
+      font-size: 9.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .db-btn:hover:not(:disabled) {
+      background: var(--blue-50);
+      border-color: #93c5fd;
+      color: var(--blue-700);
+    }
+
+    .db-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* ===== REMOTE NOTIFICATION BANNER & LOCK OVERLAY ===== */
+    .remote-notif {
+      display: none;
+      margin: 5px 9px 0;
+      padding: 6px 8px;
+      border-radius: 7.5px;
+      border: 1px solid #bfdbfe;
+      border-left: 3.5px solid var(--blue-600);
+      background: var(--blue-50);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
+      gap: 7px;
+      align-items: flex-start;
+    }
+
+    .remote-notif.visible {
+      display: flex;
+    }
+
+    .remote-notif.is-warning {
+      background: #fffbeb;
+      border-color: #fde68a;
+      border-left-color: #d97706;
+    }
+
+    .remote-notif.is-error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      border-left-color: #dc2626;
+    }
+
+    .remote-notif.is-success {
+      background: var(--green-50);
+      border-color: #bbf7d0;
+      border-left-color: var(--green-600);
+    }
+
+    .remote-notif-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .remote-notif-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1px;
+    }
+
+    .remote-notif-msg {
+      font-size: 10px;
+      color: var(--text-secondary);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .remote-notif-link {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--blue-700);
+      text-decoration: underline;
+    }
+
+    .remote-notif-close {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 11px;
+      line-height: 1;
+      padding: 1px 3px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .remote-notif-close:hover {
+      background: rgba(15, 23, 42, 0.08);
+      color: var(--text-primary);
+    }
+
+    .remote-lock-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(241, 244, 249, 0.96);
+      backdrop-filter: blur(4px);
+      padding: 18px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .remote-lock-overlay.visible {
+      display: flex;
+    }
+
+    .remote-lock-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid #fecaca;
+      border-radius: 11px;
+      padding: 16px 14px;
+      text-align: center;
+      box-shadow: var(--shadow-float);
+    }
+
+    .remote-lock-icon {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: #fef2f2;
+      color: #dc2626;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .remote-lock-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #991b1b;
+      margin-bottom: 5px;
+    }
+
+    .remote-lock-msg {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .remote-lock-btn {
+      width: 100%;
+      height: 30px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+      font-size: 10.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .remote-lock-btn:hover:not(:disabled) {
+      background: var(--blue-50);
+      border-color: #93c5fd;
+      color: var(--blue-700);
+    }
+
+    .remote-lock-meta {
+      margin-top: 7px;
+      font-size: 9.5px;
+      color: var(--text-muted);
+      min-height: 13px;
+    }
+
+    /* ===== MODAL QR INSTAGRAM PEMBUAT ===== */
+    .qr-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-modal.visible {
+      display: flex;
+      animation: qrFadeIn 0.16s ease-out;
+    }
+
+    @keyframes qrFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .qr-card {
+      width: 244px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      border-radius: 14px;
+      padding: 11px 12px 13px;
+      box-shadow: 0 18px 36px -8px rgba(15, 23, 42, 0.35), 0 4px 12px rgba(15, 23, 42, 0.1);
+      text-align: center;
+    }
+
+    .qr-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .qr-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 5.5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.1px;
+    }
+
+    .qr-brand svg {
+      color: var(--text-secondary);
+    }
+
+    .qr-close-btn {
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.14s, color 0.14s;
+    }
+
+    .qr-close-btn:hover {
+      background: #e2e8f0;
+      color: var(--text-primary);
+    }
+
+    .qr-image-wrap {
+      width: 196px;
+      height: 196px;
+      margin: 0 auto 9px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: #ffffff;
+    }
+
+    .qr-image-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transform: scale(1.03);
+    }
+
+    .qr-caption {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .qr-profile-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .qr-profile-link:hover {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="header-brand">
+        <div class="header-icon" aria-hidden="true">
+          <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div class="header-title-wrap">
+          <h3>Smart<span class="brand-accent">Fill</span><span class="brand-ver">V2.5</span></h3>
+        </div>
+      </div>
+      <button type="button" id="authorQrBtn" class="header-version" title="Lihat QR Instagram @yasir_v2.7">
+        <span class="crafted-top">Crafted With</span>
+        <span class="crafted-author">By.Yasir</span>
+      </button>
+    </div>
+    <div class="header-quote">
+      "Be someone’s reason to smile today."
+    </div>
+  </div>
+
+  <!-- PILIH WILAYAH / SHEET -->
+  <div class="region-bar">
+    <span class="region-label">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+      Wilayah
+    </span>
+    <select id="sheetSelect" class="region-select">
+      <option value="">Memuat wilayah...</option>
+    </select>
+    <span id="regionCount" class="region-count">0</span>
+  </div>
+
+  <!-- NOTIFIKASI JARAK JAUH DARI GOOGLE SHEETS -->
+  <div id="remoteNotifBanner" class="remote-notif" role="status" aria-live="polite">
+    <div class="remote-notif-body">
+      <div class="remote-notif-title" id="remoteNotifTitle">Informasi</div>
+      <div class="remote-notif-msg" id="remoteNotifMsg"></div>
+      <a id="remoteNotifLink" class="remote-notif-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Buka Tautan</a>
+    </div>
+    <button type="button" id="remoteNotifClose" class="remote-notif-close" title="Tutup notifikasi">✕</button>
+  </div>
+
+  <!-- TAB NAVIGASI -->
+  <div class="tab-nav-wrap">
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="panel-pnbp">
+        <span class="tab-dot blue"></span>Satgas-Fisik
+      </button>
+      <button class="tab-btn" data-tab="panel-nonpnbp">
+        <span class="tab-dot orange"></span>Non-PNBP
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ PANEL 1: Bidang Terdampak (PNBP) ============ -->
+  <div id="panel-pnbp" class="tab-panel active">
+
+    <div class="form-card">
+      <!-- Kode Wilayah -->
+      <div class="kode-mode-row">
+        <div class="field-label" style="margin-bottom:0;">
+          <span class="label-text">Kode Wilayah</span>
+          <span class="required">*</span>
+        </div>
+        <label class="switch-wrap">
+          <span class="switch-label">Pilih Desa</span>
+          <div class="toggle">
+            <input type="checkbox" id="toggleDesaPnbp" />
+            <div class="toggle-track"></div>
+          </div>
+          <span class="mode-badge manual" id="modeBadgePnbp">Manual</span>
+        </label>
+      </div>
+
+      <div id="modeManualPnbp">
+        <input type="text" id="kodeWilayah" placeholder="Kode wilayah (min. 5 digit), cth: 02011207" maxlength="20" />
+      </div>
+
+      <div id="modeAutoPnbp" style="display:none;">
+        <div class="desa-wrap" id="desaWrapPnbp">
+          <input type="text" id="desaSearchPnbp" placeholder="Ketik nama desa/kelurahan..." autocomplete="off" />
+          <button class="desa-clear" id="desaClearPnbp" title="Hapus pilihan">✕</button>
+          <div class="desa-dropdown" id="desaDropdownPnbp"></div>
+        </div>
+        <div class="field-footer">
+          <span class="help-text">Pilih desa dari daftar</span>
+          <span class="nib-counter" id="kodePreviewPnbp"></span>
+        </div>
+        <input type="hidden" id="kodeWilayah" />
+      </div>
+
+      <div class="form-divider"></div>
+
+      <!-- NIB Bidang Terdampak -->
+      <div class="nib-header-row">
+        <div class="field-label">
+          <span class="label-text">NIB Bidang Terdampak</span>
+          <span class="required">*</span>
+        </div>
+        <div class="nib-header-right">
+          <button type="button" class="btn-dedupe-nib" id="dedupeNibPnbp" style="display:none;" title="Hapus NIB duplikat">Hapus Dobel</button>
+          <span class="count-pill">Total: <span id="nibCount">0</span></span>
+          <button type="button" class="btn-clear-nib" id="clearNibPnbp">Hapus</button>
+        </div>
+      </div>
+      <div class="nib-editor">
+        <div class="nib-backdrop" aria-hidden="true">
+          <div class="nib-highlights" id="nibHighlightsPnbp"></div>
+        </div>
+        <textarea id="manualNib" rows="2"
+          placeholder="Cth: 00657 00512 03508 (spasi, koma, atau Enter)"></textarea>
+      </div>
+      <div class="nib-pad-bar" id="padBarPnbp">
+        <span id="padInfoPnbp"></span>
+        <button type="button" class="btn-pad-nib" id="pad5NibPnbp">Rapikan 5 Digit</button>
+      </div>
+    </div>
+
+    <button id="startManualBtn" class="action-btn btn-blue">
+      <svg width="9.5" height="9.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4c0 .6.65.98 1.18.67l8.6-5.2a.78.78 0 0 0 0-1.34l-8.6-5.2A.78.78 0 0 0 4 2.8z"/></svg>
+      <span>Entry</span>
+    </button>
+
+    <div class="status-area">
+      <div id="status" class="status-msg"></div>
+    </div>
+
+    <!-- Log PNBP -->
+    <div id="logSectionPnbp" class="log-section">
+      <div class="log-header">
+        <span class="log-title">Riwayat Entri</span>
+        <div class="log-controls">
+          <div class="log-summary">
+            <span class="badge badge-ok">✅ <span id="logOkPnbp">0</span></span>
+            <span class="badge badge-err">❌ <span id="logErrPnbp">0</span></span>
+            <span class="badge badge-skip">⏭ <span id="logSkipPnbp">0</span></span>
+          </div>
+          <button class="btn-clear-log" id="clearLogPnbp">Hapus</button>
+        </div>
+      </div>
+      <div class="log-list" id="logListPnbp"></div>
+    </div>
+
+  </div>
+
+  <!-- ============ PANEL 2: Bidang Terdampak Non-PNBP ============ -->
+  <div id="panel-nonpnbp" class="tab-panel">
+
+    <!-- PANEL BUAT BERKAS (di atas Bidang Terdampak & Entry K4, tampil saat diklik) -->
+    <div class="berkas-wrap">
+      <button type="button" id="toggleBerkasPanelBtn" class="berkas-toggle-bar" aria-expanded="false">
+        <span class="berkas-toggle-left">
+          <span class="tab-dot sky"></span>
+          <span>Buat Berkas</span>
+        </span>
+        <span class="berkas-toggle-right">
+          <span id="berkasStatusBadge" class="berkas-badge">Siap</span>
+          <span class="berkas-chevron">▾</span>
+        </span>
+      </button>
+
+      <div id="panel-berkas" class="berkas-drawer">
+        <div class="section" style="margin-bottom:5px;">
+          <div class="berkas-head-row">
+            <div class="field-label" style="margin-bottom:0;">
+              <span class="label-text">Nomor Berkas</span>
+            </div>
+            <button type="button" id="btnFetchBerkas" class="btn-mini-link">
+              ↻ Ambil
+            </button>
+          </div>
+          <div class="berkas-input-group">
+            <input type="text" id="inputNomorBerkas" placeholder="Dari frmDataBerkas..." readonly />
+            <button type="button" id="btnCopyBerkas" class="btn-mini">Salin</button>
+          </div>
+
+          <div class="berkas-jenis-row">
+            <div class="field-label">
+              <span class="label-text">Jenis BA</span>
+            </div>
+            <div class="segment-group" role="radiogroup" aria-label="Jenis BA">
+              <label class="segment-option">
+                <input type="radio" name="jenisBA" value="Bidang Terdampak" checked />
+                <span>Bidang Terdampak</span>
+              </label>
+              <label class="segment-option">
+                <input type="radio" name="jenisBA" value="Kluster 4" />
+                <span>Kluster 4</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="berkas-actions">
+          <button type="button" id="btnStartFull" class="action-btn btn-sky">
+            <svg width="9.5" height="9.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4c0 .6.65.98 1.18.67l8.6-5.2a.78.78 0 0 0 0-1.34l-8.6-5.2A.78.78 0 0 0 4 2.8z"/></svg>
+            <span>Buat Berkas</span>
+          </button>
+          <button type="button" id="btnStop" class="action-btn btn-stop-berkas" disabled>
+            <svg width="8.5" height="8.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1.8"/></svg>
+            <span>Stop</span>
+          </button>
+        </div>
+
+        <div class="status-area">
+          <div id="berkasStatusMessage" class="status-msg info" style="display:flex;">
+            Siap menjalankan otomatisasi berkas Non-PNBP.
+          </div>
+        </div>
+
+        <details class="berkas-history-card">
+          <summary class="berkas-history-summary">
+            <span>Riwayat Nomor Berkas</span>
+            <span id="historyCount" class="badge badge-ok" style="background:var(--sky-100); color:var(--sky-700);">0</span>
+          </summary>
+          <div class="berkas-history-body">
+            <div id="historyList" class="berkas-history-list">
+              <p class="help-text" style="text-align:center; padding:4px 0;">Belum ada nomor berkas.</p>
+            </div>
+            <div style="display:flex; justify-content:flex-end; margin-top:4px;">
+              <button type="button" id="btnClearHistory" class="btn-clear-log hidden">Hapus Riwayat</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Sub-navigasi di dalam Non-PNBP: Bidang Terdampak | Entry K4 -->
+    <div class="subtab-nav">
+      <button type="button" class="subtab-btn active-orange" data-subtab="sub-nonpnbp">
+        <span class="tab-dot orange"></span>Bidang Terdampak
+      </button>
+      <button type="button" class="subtab-btn" data-subtab="panel-k4">
+        <span class="tab-dot green"></span>Entry K4
+      </button>
+    </div>
+
+    <!-- SUB-PANEL 2A: Bidang Terdampak Non-PNBP -->
+    <div id="sub-nonpnbp" class="subtab-panel active">
+
+      <div class="form-card">
+        <div class="kode-mode-row">
+          <div class="field-label" style="margin-bottom:0;">
+            <span class="label-text">Kode Wilayah</span>
+            <span class="required" id="kodeRequiredNonpnbp">*</span>
+            <span class="optional-badge" id="kodeOptionalBadgeNonpnbp">Opsional (14 digit)</span>
+          </div>
+          <label class="switch-wrap">
+            <span class="switch-label">Pilih Desa</span>
+            <div class="toggle">
+              <input type="checkbox" id="toggleDesaNonpnbp" />
+              <div class="toggle-track"></div>
+            </div>
+            <span class="mode-badge manual" id="modeBadgeNonpnbp">Manual</span>
+          </label>
+        </div>
+
+        <div id="modeManualNonpnbp">
+          <input type="text" id="kodeWilayahNonpnbp" placeholder="Kode wilayah (opsional jika NIB 14 digit)" maxlength="20" />
+        </div>
+
+        <div id="modeAutoNonpnbp" style="display:none;">
+          <div class="desa-wrap" id="desaWrapNonpnbp">
+            <input type="text" id="desaSearchNonpnbp" placeholder="Ketik nama desa/kelurahan..." autocomplete="off" />
+            <button class="desa-clear" id="desaClearNonpnbp" title="Hapus pilihan">✕</button>
+            <div class="desa-dropdown" id="desaDropdownNonpnbp"></div>
+          </div>
+          <div class="field-footer">
+            <span class="help-text">Pilih desa dari daftar</span>
+            <span class="nib-counter" id="kodePreviewNonpnbp"></span>
+          </div>
+          <input type="hidden" id="kodeWilayahNonpnbp" />
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="nib-header-row">
+          <div class="field-label">
+            <span class="label-text">NIB Bidang Terdampak</span>
+            <span class="required">*</span>
+          </div>
+          <div class="nib-header-right">
+            <button type="button" class="btn-dedupe-nib" id="dedupeNibNonpnbp" style="display:none;" title="Hapus NIB/NIBEL duplikat">Hapus Dobel</button>
+            <span class="count-pill">Total: <span id="nibCountNonpnbp">0</span></span>
+            <button type="button" class="btn-clear-nib" id="clearNibNonpnbp">Hapus</button>
+          </div>
+        </div>
+        <div class="nib-editor">
+          <div class="nib-backdrop" aria-hidden="true">
+            <div class="nib-highlights" id="nibHighlightsNonpnbp"></div>
+          </div>
+          <textarea id="manualNibNonpnbp" rows="2"
+            placeholder="Cth: 00026 00512 03508 (spasi, koma, atau Enter)"></textarea>
+        </div>
+        <div class="nib-pad-bar" id="padBarNonpnbp">
+          <span id="padInfoNonpnbp"></span>
+          <button type="button" class="btn-pad-nib" id="pad5NibNonpnbp">Rapikan 5 Digit</button>
+        </div>
+        <div id="nonpnbpPreview" class="nonpnbp-preview-chip"></div>
+      </div>
+
+      <button id="startNonpnbpBtn" class="action-btn btn-orange">
+        <svg width="9.5" height="9.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4c0 .6.65.98 1.18.67l8.6-5.2a.78.78 0 0 0 0-1.34l-8.6-5.2A.78.78 0 0 0 4 2.8z"/></svg>
+        <span>Entry</span>
+      </button>
+
+      <div class="status-area">
+        <div id="statusNonpnbp" class="status-msg"></div>
+      </div>
+
+      <!-- Log NonPNBP -->
+      <div id="logSectionNonpnbp" class="log-section">
+        <div class="log-header">
+          <span class="log-title">Riwayat Entri</span>
+          <div class="log-controls">
+            <div class="log-summary">
+              <span class="badge badge-ok">✅ <span id="logOkNonpnbp">0</span></span>
+              <span class="badge badge-err">❌ <span id="logErrNonpnbp">0</span></span>
+              <span class="badge badge-skip">⏭ <span id="logSkipNonpnbp">0</span></span>
+            </div>
+            <button class="btn-clear-log" id="clearLogNonpnbp">Hapus</button>
+          </div>
+        </div>
+        <div class="log-list" id="logListNonpnbp"></div>
+      </div>
+
+    </div>
+
+    <!-- SUB-PANEL 2B: Entry Data K4 (di dalam Non-PNBP) -->
+    <div id="panel-k4" class="subtab-panel">
+
+      <div class="form-card">
+        <div class="kode-mode-row">
+          <div class="field-label" style="margin-bottom:0;">
+            <span class="label-text">Kode Wilayah</span>
+            <span class="required" id="kodeRequiredNonpnbp">*</span>
+            <span class="optional-badge" id="kodeOptionalBadgeNonpnbp">Opsional (14 digit)</span>
+          </div>
+          <label class="switch-wrap">
+            <span class="switch-label">Pilih Desa</span>
+            <div class="toggle">
+              <input type="checkbox" id="toggleDesaK4" />
+              <div class="toggle-track"></div>
+            </div>
+            <span class="mode-badge manual" id="modeBadgeK4">Manual</span>
+          </label>
+        </div>
+
+        <div id="modeManualK4">
+          <input type="text" id="kodeWilayahK4" placeholder="Kode wilayah (opsional jika No. Hak 14 digit)" maxlength="20" />
+        </div>
+
+        <div id="modeAutoK4" style="display:none;">
+          <div class="desa-wrap" id="desaWrapK4">
+            <input type="text" id="desaSearchK4" placeholder="Ketik nama desa/kelurahan..." autocomplete="off" />
+            <button class="desa-clear" id="desaClearK4" title="Hapus pilihan">✕</button>
+            <div class="desa-dropdown" id="desaDropdownK4"></div>
+          </div>
+          <div class="field-footer">
+            <span class="help-text">Pilih desa dari daftar</span>
+            <span class="nib-counter" id="kodePreviewK4"></span>
+          </div>
+          <input type="hidden" id="kodeWilayahK4Auto" />
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="nib-header-row">
+          <div class="field-label">
+            <span class="label-text">Nomor Hak (K4)</span>
+            <span class="required">*</span>
+          </div>
+          <div class="nib-header-right">
+            <span class="count-pill">Total: <span id="nibCountK4">0</span></span>
+            <button type="button" class="btn-clear-nib" id="clearNibK4">Hapus</button>
+          </div>
+        </div>
+        <textarea id="manualNibK4" rows="2"
+          placeholder="Cth: M.113 → 100113, B.00113 → 300113, atau 14 digit"></textarea>
+        <div id="k4Preview" class="k4-preview-chip"></div>
+      </div>
+
+      <button id="startK4Btn" class="action-btn btn-green">
+        <svg width="9.5" height="9.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4c0 .6.65.98 1.18.67l8.6-5.2a.78.78 0 0 0 0-1.34l-8.6-5.2A.78.78 0 0 0 4 2.8z"/></svg>
+        <span>Entry</span>
+      </button>
+
+      <div class="status-area">
+        <div id="statusK4" class="status-msg"></div>
+      </div>
+
+      <!-- Log K4 -->
+      <div id="logSectionK4" class="log-section">
+        <div class="log-header">
+          <span class="log-title">Riwayat Entri</span>
+          <div class="log-controls">
+            <div class="log-summary">
+              <span class="badge badge-ok">✅ <span id="logOkK4">0</span></span>
+              <span class="badge badge-err">❌ <span id="logErrK4">0</span></span>
+              <span class="badge badge-skip">⏭ <span id="logSkipK4">0</span></span>
+            </div>
+            <button class="btn-clear-log" id="clearLogK4">Hapus</button>
+          </div>
+        </div>
+        <div class="log-list" id="logListK4"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER DATABASE DESA -->
+  <div class="db-footer">
+    <div class="db-bar">
+      <div class="db-info">
+        <span class="db-dot" id="dbDot"></span>
+        <span>DB: <strong id="dbSourceLabel">Bawaan</strong> (<span id="dbCountLabel">0</span>)</span>
+      </div>
+      <div class="db-actions">
+        <button type="button" class="db-btn" id="dbSyncBtn" title="Sinkronkan ulang dari Google Sheets">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <span>Sync</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL QR INSTAGRAM -->
+  <div id="authorQrModal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="authorQrTitle">
+    <div class="qr-card">
+      <div class="qr-card-top">
+        <span class="qr-brand" id="authorQrTitle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          Instagram
+        </span>
+        <button type="button" id="authorQrCloseBtn" class="qr-close-btn" title="Tutup">✕</button>
+      </div>
+      <div class="qr-image-wrap">
+        <img src="ig-qr.png" alt="QR Code Instagram @yasir_v2.7" />
+      </div>
+      <div class="qr-caption">Pindai QR untuk terhubung dengan pembuat</div>
+      <a href="https://www.instagram.com/yasir_v2.7/" target="_blank" rel="noopener noreferrer" class="qr-profile-link">
+        Buka @yasir_v2.7
+      </a>
+    </div>
+  </div>
+
+  <!-- OVERLAY KUNCI JARAK JAUH -->
+  <div id="remoteLockOverlay" class="remote-lock-overlay" role="dialog" aria-modal="true">
+    <div class="remote-lock-card">
+      <div class="remote-lock-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <div class="remote-lock-title" id="remoteLockTitle">Ekstensi Dinonaktifkan</div>
+      <div class="remote-lock-msg" id="remoteLockMsg">Ekstensi sedang dinonaktifkan sementara oleh admin.</div>
+      <button type="button" class="remote-lock-btn" id="remoteLockRetryBtn">Cek Ulang Status</button>
+      <div class="remote-lock-meta" id="remoteLockMeta"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
